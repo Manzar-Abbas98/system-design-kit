@@ -1,0 +1,306 @@
+/* ─────────────────────────────────────────────────────
+   Button — Production CSS
+   Uses CSS custom properties so tokens drive everything
+───────────────────────────────────────────────────── */
+
+/* ── Tokens (add to your global tokens file too) ── */
+:root {
+  --btn-font: "Inter", "Segoe UI", sans-serif;
+  --btn-weight: 500;
+  --btn-radius: 8px;
+  --btn-radius-pill: 9999px;
+  --btn-transition: all 0.15s ease;
+  --btn-focus-ring: 0 0 0 3px;
+
+  /* Primary */
+  --btn-primary-bg: #0f62fe;
+  --btn-primary-bg-hover: #0353e9;
+  --btn-primary-bg-active: #0043ce;
+  --btn-primary-text: #ffffff;
+  --btn-primary-ring: rgba(15, 98, 254, 0.35);
+
+  /* Secondary */
+  --btn-secondary-bg: #6929c4;
+  --btn-secondary-bg-hover: #491d8b;
+  --btn-secondary-bg-active: #31135e;
+  --btn-secondary-text: #ffffff;
+  --btn-secondary-ring: rgba(105, 41, 196, 0.35);
+
+  /* Ghost */
+  --btn-ghost-text: #0f62fe;
+  --btn-ghost-border: #0f62fe;
+  --btn-ghost-bg-hover: rgba(15, 98, 254, 0.08);
+  --btn-ghost-bg-active: rgba(15, 98, 254, 0.15);
+  --btn-ghost-ring: rgba(15, 98, 254, 0.35);
+
+  /* Danger */
+  --btn-danger-bg: #da1e28;
+  --btn-danger-bg-hover: #ba1b23;
+  --btn-danger-bg-active: #750e13;
+  --btn-danger-text: #ffffff;
+  --btn-danger-ring: rgba(218, 30, 40, 0.35);
+
+  /* Success */
+  --btn-success-bg: #198038;
+  --btn-success-bg-hover: #0e6027;
+  --btn-success-bg-active: #044317;
+  --btn-success-text: #ffffff;
+  --btn-success-ring: rgba(25, 128, 56, 0.35);
+
+  /* Warning */
+  --btn-warning-bg: #f1c21b;
+  --btn-warning-bg-hover: #d2a106;
+  --btn-warning-bg-active: #b28600;
+  --btn-warning-text: #161616;
+  --btn-warning-ring: rgba(241, 194, 27, 0.45);
+}
+
+/* ── Base ──────────────────────────────────────────── */
+
+.btn {
+  /* layout */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  /* type */
+  font-family: var(--btn-font);
+  font-weight: var(--btn-weight);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+
+  /* shape */
+  border: none;
+  border-radius: var(--btn-radius);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+
+  /* animation */
+  transition: var(--btn-transition);
+  outline: none;
+
+  /* prevent text select on rapid clicks */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Focus visible ring — accessibility */
+.btn:focus-visible {
+  box-shadow: var(--btn-focus-ring) var(--_ring-color, rgba(15, 98, 254, 0.4));
+  outline: none;
+}
+
+/* Disabled state */
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Ripple effect on click */
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0);
+  transition: background 0.15s ease;
+}
+.btn:active::after {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ── Sizes ─────────────────────────────────────────── */
+
+.btn--xs {
+  font-size: 11px;
+  padding: 4px 10px;
+  height: 26px;
+  min-width: 48px;
+}
+
+.btn--sm {
+  font-size: 12px;
+  padding: 6px 14px;
+  height: 32px;
+  min-width: 60px;
+}
+
+.btn--md {
+  font-size: 13px;
+  padding: 8px 18px;
+  height: 38px;
+  min-width: 72px;
+}
+
+.btn--lg {
+  font-size: 15px;
+  padding: 11px 24px;
+  height: 46px;
+  min-width: 88px;
+}
+
+.btn--xl {
+  font-size: 16px;
+  padding: 14px 32px;
+  height: 54px;
+  min-width: 100px;
+  letter-spacing: 0.02em;
+}
+
+/* ── Modifiers ─────────────────────────────────────── */
+
+.btn--full {
+  width: 100%;
+  justify-content: center;
+}
+
+.btn--pill {
+  border-radius: var(--btn-radius-pill);
+}
+
+/* ── Variants ──────────────────────────────────────── */
+
+/* Primary */
+.btn--primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  --_ring-color: var(--btn-primary-ring);
+}
+.btn--primary:hover:not(:disabled) {
+  background: var(--btn-primary-bg-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(15, 98, 254, 0.3);
+}
+.btn--primary:active:not(:disabled) {
+  background: var(--btn-primary-bg-active);
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Secondary */
+.btn--secondary {
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+  --_ring-color: var(--btn-secondary-ring);
+}
+.btn--secondary:hover:not(:disabled) {
+  background: var(--btn-secondary-bg-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(105, 41, 196, 0.3);
+}
+.btn--secondary:active:not(:disabled) {
+  background: var(--btn-secondary-bg-active);
+  transform: translateY(0);
+}
+
+/* Ghost */
+.btn--ghost {
+  background: transparent;
+  color: var(--btn-ghost-text);
+  border: 1.5px solid var(--btn-ghost-border);
+  --_ring-color: var(--btn-ghost-ring);
+}
+.btn--ghost:hover:not(:disabled) {
+  background: var(--btn-ghost-bg-hover);
+  transform: translateY(-1px);
+}
+.btn--ghost:active:not(:disabled) {
+  background: var(--btn-ghost-bg-active);
+  transform: translateY(0);
+}
+
+/* Danger */
+.btn--danger {
+  background: var(--btn-danger-bg);
+  color: var(--btn-danger-text);
+  --_ring-color: var(--btn-danger-ring);
+}
+.btn--danger:hover:not(:disabled) {
+  background: var(--btn-danger-bg-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(218, 30, 40, 0.3);
+}
+.btn--danger:active:not(:disabled) {
+  background: var(--btn-danger-bg-active);
+  transform: translateY(0);
+}
+
+/* Success */
+.btn--success {
+  background: var(--btn-success-bg);
+  color: var(--btn-success-text);
+  --_ring-color: var(--btn-success-ring);
+}
+.btn--success:hover:not(:disabled) {
+  background: var(--btn-success-bg-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(25, 128, 56, 0.28);
+}
+.btn--success:active:not(:disabled) {
+  background: var(--btn-success-bg-active);
+  transform: translateY(0);
+}
+
+/* Warning */
+.btn--warning {
+  background: var(--btn-warning-bg);
+  color: var(--btn-warning-text);
+  --_ring-color: var(--btn-warning-ring);
+}
+.btn--warning:hover:not(:disabled) {
+  background: var(--btn-warning-bg-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(241, 194, 27, 0.35);
+}
+.btn--warning:active:not(:disabled) {
+  background: var(--btn-warning-bg-active);
+  transform: translateY(0);
+}
+
+/* ── Inner elements ────────────────────────────────── */
+
+.btn__label {
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn__icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  font-size: 1.15em;
+}
+
+/* ── Loading state ─────────────────────────────────── */
+
+.btn--loading {
+  cursor: wait;
+}
+
+.btn__spinner {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  font-size: 1.15em;
+  animation: btn-spin 0.7s linear infinite;
+}
+
+.btn__spinner svg {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

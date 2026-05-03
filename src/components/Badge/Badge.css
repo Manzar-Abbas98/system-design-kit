@@ -1,0 +1,344 @@
+/* ─────────────────────────────────────────────────────
+   Badge — Production CSS
+   3 appearances × 7 variants × 3 sizes
+───────────────────────────────────────────────────── */
+
+/* ── Tokens ────────────────────────────────────────── */
+:root {
+  --badge-font: "Inter", "Segoe UI", sans-serif;
+  --badge-weight: 600;
+  --badge-radius: 6px;
+  --badge-radius-pill: 9999px;
+
+  /* Primary */
+  --badge-primary-color: #0f62fe;
+  --badge-primary-filled-bg: #0f62fe;
+  --badge-primary-filled-text: #ffffff;
+  --badge-primary-subtle-bg: rgba(15, 98, 254, 0.12);
+  --badge-primary-subtle-text: #0043ce;
+  --badge-primary-outline-border: #0f62fe;
+  --badge-primary-outline-text: #0f62fe;
+
+  /* Secondary */
+  --badge-secondary-color: #6929c4;
+  --badge-secondary-filled-bg: #6929c4;
+  --badge-secondary-filled-text: #ffffff;
+  --badge-secondary-subtle-bg: rgba(105, 41, 196, 0.12);
+  --badge-secondary-subtle-text: #491d8b;
+  --badge-secondary-outline-border: #6929c4;
+  --badge-secondary-outline-text: #6929c4;
+
+  /* Success */
+  --badge-success-color: #198038;
+  --badge-success-filled-bg: #198038;
+  --badge-success-filled-text: #ffffff;
+  --badge-success-subtle-bg: rgba(25, 128, 56, 0.12);
+  --badge-success-subtle-text: #0e6027;
+  --badge-success-outline-border: #198038;
+  --badge-success-outline-text: #198038;
+
+  /* Warning */
+  --badge-warning-color: #b28600;
+  --badge-warning-filled-bg: #f1c21b;
+  --badge-warning-filled-text: #161616;
+  --badge-warning-subtle-bg: rgba(241, 194, 27, 0.15);
+  --badge-warning-subtle-text: #b28600;
+  --badge-warning-outline-border: #f1c21b;
+  --badge-warning-outline-text: #b28600;
+
+  /* Danger */
+  --badge-danger-color: #da1e28;
+  --badge-danger-filled-bg: #da1e28;
+  --badge-danger-filled-text: #ffffff;
+  --badge-danger-subtle-bg: rgba(218, 30, 40, 0.12);
+  --badge-danger-subtle-text: #ba1b23;
+  --badge-danger-outline-border: #da1e28;
+  --badge-danger-outline-text: #da1e28;
+
+  /* Neutral */
+  --badge-neutral-color: #525252;
+  --badge-neutral-filled-bg: #525252;
+  --badge-neutral-filled-text: #ffffff;
+  --badge-neutral-subtle-bg: rgba(82, 82, 82, 0.1);
+  --badge-neutral-subtle-text: #393939;
+  --badge-neutral-outline-border: #8d8d8d;
+  --badge-neutral-outline-text: #525252;
+
+  /* Info */
+  --badge-info-color: #0072c3;
+  --badge-info-filled-bg: #0072c3;
+  --badge-info-filled-text: #ffffff;
+  --badge-info-subtle-bg: rgba(0, 114, 195, 0.12);
+  --badge-info-subtle-text: #00539a;
+  --badge-info-outline-border: #0072c3;
+  --badge-info-outline-text: #0072c3;
+}
+
+/* ── Base ──────────────────────────────────────────── */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--badge-font);
+  font-weight: var(--badge-weight);
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+/* Shape */
+.badge--pill {
+  border-radius: var(--badge-radius-pill);
+}
+.badge--rounded {
+  border-radius: var(--badge-radius);
+}
+
+/* Uppercase */
+.badge--uppercase .badge__label {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Clickable */
+.badge--clickable {
+  cursor: pointer;
+  user-select: none;
+}
+.badge--clickable:hover {
+  filter: brightness(0.92);
+}
+.badge--clickable:active {
+  transform: scale(0.97);
+}
+.badge--clickable:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* ── Sizes ─────────────────────────────────────────── */
+
+.badge--sm {
+  font-size: 10px;
+  padding: 2px 8px;
+  height: 20px;
+}
+
+.badge--md {
+  font-size: 11px;
+  padding: 3px 10px;
+  height: 24px;
+}
+
+.badge--lg {
+  font-size: 12px;
+  padding: 5px 14px;
+  height: 28px;
+}
+
+/* ── Appearances × Variants ────────────────────────── */
+
+/* ── FILLED ── */
+
+.badge--filled.badge--primary {
+  background: var(--badge-primary-filled-bg);
+  color: var(--badge-primary-filled-text);
+}
+.badge--filled.badge--secondary {
+  background: var(--badge-secondary-filled-bg);
+  color: var(--badge-secondary-filled-text);
+}
+.badge--filled.badge--success {
+  background: var(--badge-success-filled-bg);
+  color: var(--badge-success-filled-text);
+}
+.badge--filled.badge--warning {
+  background: var(--badge-warning-filled-bg);
+  color: var(--badge-warning-filled-text);
+}
+.badge--filled.badge--danger {
+  background: var(--badge-danger-filled-bg);
+  color: var(--badge-danger-filled-text);
+}
+.badge--filled.badge--neutral {
+  background: var(--badge-neutral-filled-bg);
+  color: var(--badge-neutral-filled-text);
+}
+.badge--filled.badge--info {
+  background: var(--badge-info-filled-bg);
+  color: var(--badge-info-filled-text);
+}
+
+/* ── SUBTLE (default) ── */
+
+.badge--subtle.badge--primary {
+  background: var(--badge-primary-subtle-bg);
+  color: var(--badge-primary-subtle-text);
+}
+.badge--subtle.badge--secondary {
+  background: var(--badge-secondary-subtle-bg);
+  color: var(--badge-secondary-subtle-text);
+}
+.badge--subtle.badge--success {
+  background: var(--badge-success-subtle-bg);
+  color: var(--badge-success-subtle-text);
+}
+.badge--subtle.badge--warning {
+  background: var(--badge-warning-subtle-bg);
+  color: var(--badge-warning-subtle-text);
+}
+.badge--subtle.badge--danger {
+  background: var(--badge-danger-subtle-bg);
+  color: var(--badge-danger-subtle-text);
+}
+.badge--subtle.badge--neutral {
+  background: var(--badge-neutral-subtle-bg);
+  color: var(--badge-neutral-subtle-text);
+}
+.badge--subtle.badge--info {
+  background: var(--badge-info-subtle-bg);
+  color: var(--badge-info-subtle-text);
+}
+
+/* ── OUTLINE ── */
+
+.badge--outline.badge--primary {
+  background: transparent;
+  border-color: var(--badge-primary-outline-border);
+  color: var(--badge-primary-outline-text);
+}
+.badge--outline.badge--secondary {
+  background: transparent;
+  border-color: var(--badge-secondary-outline-border);
+  color: var(--badge-secondary-outline-text);
+}
+.badge--outline.badge--success {
+  background: transparent;
+  border-color: var(--badge-success-outline-border);
+  color: var(--badge-success-outline-text);
+}
+.badge--outline.badge--warning {
+  background: transparent;
+  border-color: var(--badge-warning-outline-border);
+  color: var(--badge-warning-outline-text);
+}
+.badge--outline.badge--danger {
+  background: transparent;
+  border-color: var(--badge-danger-outline-border);
+  color: var(--badge-danger-outline-text);
+}
+.badge--outline.badge--neutral {
+  background: transparent;
+  border-color: var(--badge-neutral-outline-border);
+  color: var(--badge-neutral-outline-text);
+}
+.badge--outline.badge--info {
+  background: transparent;
+  border-color: var(--badge-info-outline-border);
+  color: var(--badge-info-outline-text);
+}
+
+/* ── Inner elements ────────────────────────────────── */
+
+.badge__label {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.badge__icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  font-size: 1.1em;
+  line-height: 1;
+}
+
+/* ── Dismiss button ────────────────────────────────── */
+
+.badge__dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-left: 2px;
+  cursor: pointer;
+  color: currentColor;
+  opacity: 0.6;
+  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  transition:
+    opacity 0.15s ease,
+    background 0.15s ease;
+}
+.badge__dismiss:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.1);
+}
+.badge__dismiss svg {
+  width: 8px;
+  height: 8px;
+}
+
+/* ── Dot badge ─────────────────────────────────────── */
+
+.badge__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* Dot sizes */
+.badge--sm .badge__dot {
+  width: 6px;
+  height: 6px;
+}
+.badge--md .badge__dot {
+  width: 8px;
+  height: 8px;
+}
+.badge--lg .badge__dot {
+  width: 10px;
+  height: 10px;
+}
+
+/* Dot-only badge padding */
+.badge--sm.badge:has(.badge__dot):not(:has(.badge__label)) {
+  padding: 0 6px;
+  height: 20px;
+}
+.badge--md.badge:has(.badge__dot):not(:has(.badge__label)) {
+  padding: 0 8px;
+  height: 24px;
+}
+.badge--lg.badge:has(.badge__dot):not(:has(.badge__label)) {
+  padding: 0 10px;
+  height: 28px;
+}
+
+/* Pulse animation (for live/active states) */
+.badge__dot--pulse {
+  animation: badge-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes badge-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+}
